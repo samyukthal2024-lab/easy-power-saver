@@ -300,9 +300,39 @@ with tab2:
             }[v_code]
         else:
             st.error(f"💸 {T['high_title']} ₹{meter_bill}")
-            m_voice = {
+                        m_voice = {
                 "en": f"You used {used_units} units. Your estimated bill is {meter_bill} rupees.",
                 "kn": f"ನೀವು {used_units} ಯೂನಿಟ್ ಬಳಸಿದ್ದೀರಿ. ನಿಮ್ಮ ಅಂದಾಜು ಬಿಲ್ {meter_bill} ರೂಪಾಯಿ.",
                 "hi": f"आपने {used_units} यूनिट इस्तेमाल किए हैं। आपका अनुमानित बिल {meter_bill} रुपये है।",
                 "ta": f"நீங்கள் {used_units} யூனிட் பயன்படுத்தியுள்ளீர்கள். உங்கள் உத்தேச பில் {meter_bill} ரூபாய்.",
-                
+                "te": f"మీరు {used_units} యూనిట్లు వాడారు. మీ అంచనా బిల్లు {meter_bill} రూపాయలు."
+            }[v_code]
+
+        if st.button(T["listen_meter"], key="btn_t2"):
+            speak_text(m_voice, v_code)
+    else:
+        st.warning(T["meter_err"])
+
+with tab3:
+    st.subheader(T["save_head"])
+    tip1 = st.checkbox(T["tips"][0])
+    tip2 = st.checkbox(T["tips"][1])
+    tip3 = st.checkbox(T["tips"][2])
+    saved_rupees = (tip1 * 180) + (tip2 * 90) + (tip3 * 450)
+
+    if saved_rupees > 0:
+        petrol_litres = round(saved_rupees / 102, 1)
+        st.markdown(f'<div class="green-box"><h3>{T["save_win"]} ₹{saved_rupees}</h3><p class="big-font">₹{saved_rupees * 12} / Year (~{petrol_litres} L Petrol)</p></div>', unsafe_allow_html=True)
+        s_voice = {
+            "en": f"You save {saved_rupees} rupees every month, which is {saved_rupees * 12} rupees per year.",
+            "kn": f"ನೀವು ತಿಂಗಳಿಗೆ {saved_rupees} ರೂಪಾಯಿ ಉಳಿಸುತ್ತೀರಿ. ಇದು ವರ್ಷಕ್ಕೆ {saved_rupees * 12} ರೂಪಾಯಿ ಆಗುತ್ತದೆ.",
+            "hi": f"आप हर महीने {saved_rupees} रुपये बचाते हैं, जो साल के {saved_rupees * 12} रुपये होते हैं।",
+            "ta": f"நீங்கள் மாதம் {saved_rupees} ரூபாய் சேமிக்கிறீர்கள். இது வருடத்திற்கு {saved_rupees * 12} ரூபாய்.",
+            "te": f"మీరు నెలకు {saved_rupees} రూపాయలు ఆదా చేస్తారు. ఇది సంవత్సరానికి {saved_rupees * 12} రూపాయలు."
+        }[v_code]
+
+        if st.button(T["listen_save"], key="btn_t3"):
+            speak_text(s_voice, v_code)
+    else:
+        st.write(T["save_tick"])
+        
